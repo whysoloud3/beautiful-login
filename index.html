@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Login / Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <form id="loginForm">
+        <h2 id="title">Войдите в свой аккаунт</h2>
+
+        <input type="text" id="inputNick" placeholder="Никнейм">
+        <input type="password" id="inputPass" placeholder="Ваш пароль">
+
+        <button type="button" class="pepe" id="loginBtn">Войти в аккаунт</button>
+
+        <a href="https://youtu.be/dQw4w9WgXcQ?si=hTfdhIQ9xLyme74V" id="noAccount">
+            Нет аккаунта? <span class="purple-text">Регистрация</span>
+        </a>
+    </form>
+</div>
+
+<div id="notification" class="notification">
+    Это визуальный сайт, не для регистрации :)
+</div>
+
+<div class="lang-container">
+    <div class="lang-switch" id="langToggle">
+        <div class="lang-ball"></div>
+        <span class="lang-text ru">RU</span>
+        <span class="lang-text en">EN</span>
+    </div>
+</div>
+
+<div class="footer-text">
+    <h4>HTML/CSS self-coded</h4>
+</div>
+
+<script>
+    const loginBtn = document.getElementById('loginBtn');
+    const notification = document.getElementById('notification');
+
+    // Логика уведомления
+    loginBtn.addEventListener('click', () => {
+        notification.classList.add('show');
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    });
+
+    const langToggle = document.getElementById('langToggle');
+    let currentLang = '#RU';
+
+    const translations = {
+        '#RU': {
+            title: 'Войдите в свой аккаунт',
+            nick: 'Никнейм',
+            pass: 'Пароль',
+            btn: 'Войти в аккаунт',
+            noAcc: 'Нет аккаунта? <span class="purple-text">Регистрация</span>',
+            alert: 'Это визуальный сайт, не для регистрации :)'
+        },
+        '#EN': {
+            title: 'Login to your account',
+            nick: 'Nickname',
+            pass: 'Your password',
+            btn: 'Login',
+            noAcc: 'No account? <span class="purple-text">Register</span>',
+            alert: 'This is a visual site, not for registration :)'
+        }
+    };
+
+    langToggle.addEventListener('click', () => {
+        langToggle.classList.toggle('active');
+        currentLang = currentLang === '#RU' ? '#EN' : '#RU';
+
+        // Теперь скрипт точно найдет эти элементы по ID
+        document.getElementById('title').innerText = translations[currentLang].title;
+        document.getElementById('inputNick').placeholder = translations[currentLang].nick;
+        document.getElementById('inputPass').placeholder = translations[currentLang].pass;
+        document.getElementById('loginBtn').innerText = translations[currentLang].btn;
+        document.getElementById('noAccount').innerHTML = translations[currentLang].noAcc;
+        document.getElementById('notification').innerText = translations[currentLang].alert;
+    });
+    
+</script>
+
+</body>
+</html>

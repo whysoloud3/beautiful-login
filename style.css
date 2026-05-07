@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    font-family: Montserrat;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    outline: none;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #c4c3c7, #252526, #2d2c2e, #38373b);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite, fadeIn 1s ease-out;
+}
+
+.container {
+    background-color: rgba(134, 142, 163, 0.15);
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+    width: 500px;
+    max-width: 100%;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+}
+
+.container form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    flex: 1;
+    padding: 50px;
+    gap: 15px; /* Это создаст отступы между инпутами автоматически */
+}
+
+.button form {
+    padding: 100px;
+}
+
+h2 {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 10px; /* Вместо позиционирования просто отодвигаем нижние элементы */
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.4);
+    color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+.purple-text {
+    color: #7b81bf; /* Фиолетово-синий цвет как на картинке */
+    transition: 0.2s;
+    pointer-events: auto;
+}
+
+/* Эффект при наведении на всю ссылку */
+.purple-text:hover {
+    color: #9da3ff; /* Чуть светлее при наведении */
+    text-shadow: 0 0 10px rgba(123, 129, 191, 0.5); /* Мягкое свечение */
+}
+
+.pepe, p {
+    color: #ffffff;
+    margin-right: 0px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+p {
+    margin-right: 0px;
+}
+
+/* Цвет выделения для всего сайта */
+::selection {
+    background-color: #4c507a; /* Тот самый темный сине-фиолетовый как на скрине */
+    color: white; /* Цвет самого текста при выделении */
+}
+
+/* Для браузеров Firefox (иногда им нужен отдельный префикс) */
+::-moz-selection {
+    background-color: #4c507a;
+    color: white;
+}
+
+button {
+    width: 340px;
+    padding: 12px;
+    cursor: pointer;
+    background-color: rgba(105, 110, 255, 0.5);
+    color: white;
+    border-radius: 16px;
+    border: none;
+    margin-top: 10px;
+    box-shadow: 0 5px 15px rgba(105, 110, 255, 0.25);
+    transition: 0.2s;
+
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+p, a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 15px; /* Ссылка теперь просто стоит под кнопкой */
+    pointer-events: none;
+}
+
+.notification {
+    position: fixed;
+    bottom: -100px; /* Прячем за экраном */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(134, 142, 163, 0.15);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+    font-size: 14px;
+    transition: all 0.5s ease; /* Плавная анимация */
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lang-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.lang-switch {
+    width: 80px;
+    height: 34px;
+    background-color: rgba(134, 142, 163, 0.15);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 4px;
+    cursor: pointer;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    user-select: none;
+}
+
+/* Движущийся шарик/фон */
+.lang-ball {
+    position: absolute;
+    width: 36px;
+    height: 26px;
+    background-color: rgba(134, 142, 163, 0.3);
+    border-radius: 15px;
+    left: 4px;
+    transition: 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    z-index: 1;
+}
+
+/* Сдвиг шарика при переключении */
+.lang-switch.active .lang-ball {
+    left: 39px;
+}
+
+.lang-text {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    z-index: 2;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Подсветка активного текста */
+.lang-switch:not(.active) .ru,
+.lang-switch.active .en {
+    color: white;
+}
+
+.join {
+    
+}
+/* Класс, который будет добавляться через JS */
+.notification.show {
+    bottom: 20px; /* Выплывает снизу */
+}
+
+.footer-text {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0%; }
+    25% { opacity: 25%; }
+    50% { opacity: 50%; }
+    75% { opacity: 75%; }
+    100% { opacity: 100%; }
+}
