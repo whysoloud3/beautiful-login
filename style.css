@@ -39,7 +39,7 @@ body {
     flex-direction: column;
     flex: 1;
     padding: 50px;
-    gap: 15px; /* Это создаст отступы между инпутами автоматически */
+    gap: 15px;
 }
 
 .button form {
@@ -48,7 +48,7 @@ body {
 
 h2 {
     color: rgba(255, 255, 255, 0.9);
-    margin-bottom: 10px; /* Вместо позиционирования просто отодвигаем нижние элементы */
+    margin-bottom: 10px;
     text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
 }
 
@@ -63,12 +63,11 @@ input {
 }
 
 .purple-text {
-    color: #7b81bf; /* Фиолетово-синий цвет как на картинке */
+    color: #7b81bf;
     transition: 0.2s;
     pointer-events: auto;
 }
 
-/* Эффект при наведении на всю ссылку */
 .purple-text:hover {
     color: #9da3ff; /* Чуть светлее при наведении */
     text-shadow: 0 0 10px rgba(123, 129, 191, 0.5); /* Мягкое свечение */
@@ -84,13 +83,11 @@ p {
     margin-right: 0px;
 }
 
-/* Цвет выделения для всего сайта */
 ::selection {
-    background-color: #4c507a; /* Тот самый темный сине-фиолетовый как на скрине */
-    color: white; /* Цвет самого текста при выделении */
+    background-color: #4c507a;
+    color: white;
 }
 
-/* Для браузеров Firefox (иногда им нужен отдельный префикс) */
 ::-moz-selection {
     background-color: #4c507a;
     color: white;
@@ -117,13 +114,15 @@ button:hover {
 p, a {
     text-decoration: none;
     color: rgba(255, 255, 255, 0.8);
-    margin-top: 15px; /* Ссылка теперь просто стоит под кнопкой */
+    margin-top: 15px;
     pointer-events: none;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .notification {
     position: fixed;
-    bottom: -100px; /* Прячем за экраном */
+    bottom: -100px;
     left: 50%;
     transform: translateX(-50%);
     background-color: rgba(134, 142, 163, 0.15);
@@ -133,7 +132,7 @@ p, a {
     border-radius: 20px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
     font-size: 14px;
-    transition: all 0.5s ease; /* Плавная анимация */
+    transition: all 0.5s ease;
     z-index: 1000;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -173,7 +172,6 @@ p, a {
     z-index: 1;
 }
 
-/* Сдвиг шарика при переключении */
 .lang-switch.active .lang-ball {
     left: 39px;
 }
@@ -186,7 +184,6 @@ p, a {
     transition: 0.3s;
 }
 
-/* Подсветка активного текста */
 .lang-switch:not(.active) .ru,
 .lang-switch.active .en {
     color: white;
@@ -195,7 +192,6 @@ p, a {
 .join {
     
 }
-/* Класс, который будет добавляться через JS */
 .notification.show {
     bottom: 20px; /* Выплывает снизу */
 }
